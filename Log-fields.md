@@ -1,20 +1,44 @@
+# What are the log fields?
 The log fields are an abstraction over AdvantageKit to provide a way to interact more easily with the log.
 Currently, AdvantageKit is usually used like this:
 - define abstract IO class.
-- Inside it, define inputs class using `@AutoLog` or manually defining `toLog()` and `fromLog()`.
-- defining implementations for the IO class by overriding the `updateInputs(inputs)` method.
+- Inside it, define inputs class using `@AutoLog` or by manually defining `toLog()` and `fromLog()`.
+- define implementations for the IO class by overriding the `updateInputs(inputs)` method.
 - using the IO and inputs classes and call `io.updateInput(inputs)` and `Logger.processInputs(key, inputs)`.
-- using the values of inputs (like `inputs.angle`) and methods of IO (like `io.setSpeed(1)`).
+- using the values of the inputs object (like `inputs.angle`) and methods of the IO object (like `io.setSpeed(1)`).
 - record values by calling `the Logger.recordValue(key, value)`.
 
-With log fields, this is done differently. Instead of creating an inputs object, and then updating all of its values by one `updateInputs(inputs)` method, you create a `LogFieldsTable` object and add fields to it. Each field has its own value supplier which will be used to update it each loop cycle (unless it is replay). When adding a field, another supplier will be returned - this supplier is the one you should use to get the value of the field (either the one that was logged by the given supplier or the value from a replay log). For example:
+With log fields, this is done differently. Instead of creating an inputs object, and then updating all of its values by one `updateInputs(inputs)` method, you create a `LogFieldsTable` object and add fields to it. Each field has its own value supplier which will be used to update it each loop cycle (unless it is replay). When adding a field, another supplier will be returned - this supplier is the one you should use to get the value of the field.
+For that system to work everywhere, without relying on `periodic` methods for each place, you need to add that line to the beginning of the `robotPeriodic()`:
+```java
+LogFieldsTable.updateAll();
+```
+Then you will be able to create fields tables and add fields to them like that:
 ```java
 LogFieldsTable fieldsTable = new LogFieldsTable("ExampleTable");
 DoubleSupplier randomField = fieldsTable.addDouble("randomValue", () -> Math.random() * 10);
+// to get the field value use randomField.getAsDouble()
 ```
-And then to get the field value just use `randomField.get()`.
+### Recording outputs
+You can keep recording values using Logger.recordOutput() as usual, but with fields table you also have the ability to record outputs with the table prefix:
+```java
+LogFieldsTable fieldsTable = new LogFieldsTable("ExampleTable");
+fieldsTable.recordOutput("number", numberValue);
+Logger.recordOutput("ExampleTable/number", numberValue); // this is the same as the previous line.
+```
 
-For when writing a separate IO class, which is recommended for nearly all use cases, an `IOBase` class is provided for extra convenience. This is an example of IO class in the way we recommend for structure:
+### Periodic before fields
+While a separate supplier for each field is sufficient for most cases, in times when you have multiple fields that depend on the same thing, like in a simulation for example (multiple fields may need to use the simulation calculation of each loop cycle), you can also set a function that will run periodically before updating the fields:
+```java
+fieldsTable.setPeriodicBeforeFields(() -> {
+    //nDo something periodically before the fields.
+});
+```
+Note that you should set it before adding the fields, so it will run before them in the initialization cycle too.
+
+# Separate IO class
+
+For when writing a separate IO class, which is recommended for nearly all use cases, an `IOBase` class is provided for extra convenience. This is an example of an IO class in the recommended structure:
 
 ```java
 public abstract class ExampleIO extends IOBase {
@@ -34,7 +58,10 @@ public abstract class ExampleIO extends IOBase {
     public abstract void turnOn();
 }
 ```
-Then, to use it you would just define a fields table and the implementation of that IO you want to use:
+Then, each implementation will simply implement those methods.
+> Notice that the inputs getter methods are set to `protected`, this is to avoid accidentally using them directly to get the value instead of using the value from the field, meaning that the replay won't work. The only problem is that `protected` also allows access to classes in the same package. For that reason, we recommend creating an `io` folder and putting all the IO classes inside of it.
+
+Then, to use it you only need to define a fields table and the implementation of that IO you want to use:
 ```java
 LogFieldsTable fieldsTable = new LogFieldsTable("Example");
 ExampleIO io = new ExampleIOImpl(fieldsTable);
@@ -45,6 +72,4 @@ io.isOn.getAsBoolean();
 io.text.get();
 io.turnOn();
 ```
-
-
-A separate supplier for each field is sufficient for most cases, but in times when you have multiple fields that depend on the same thing, like in a simulation for example (multiple fields may need to use the simulation calculation of each loop cycle), you can also set a function that will run periodically before updating the fields with `setPeriodicBeforeFields(runnable)`.
+> To define a periodic function to run before updating the fields, just override `periodicBeforeFields`. `IOBase` sets it to the fields table automatically on creation.
