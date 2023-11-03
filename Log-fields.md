@@ -2,11 +2,12 @@
 The log fields are an abstraction over AdvantageKit to provide a way to interact more easily with the log.
 Currently, AdvantageKit is usually used like this:
 - define abstract IO class.
-- inside it, define inputs class using `@AutoLog` or by manually defining `toLog()` and `fromLog()`.
+- inside it, define inputs class using `@AutoLog` or by manually defining the `toLog` and `fromLog` methods.
 - define implementations for the IO class by overriding the `updateInputs(inputs)` method.
 - using the IO and inputs classes and call `io.updateInput(inputs)` and `Logger.processInputs(key, inputs)`.
 - using the values of the inputs object (like `inputs.angle`) and methods of the IO object (like `io.setSpeed(1)`).
 - record values by calling `the Logger.recordValue(key, value)`.
+> Read more in [the AdvantageKit documentaion](https://github.com/Mechanical-Advantage/AdvantageKit/blob/main/docs/CODE-STRUCTURE.md).
 
 With log fields, this is done differently. Instead of creating an inputs object, and then updating all of its values by one `updateInputs(inputs)` method, you create a `LogFieldsTable` object and add fields to it. Each field has its own value supplier which will be used to update it each loop cycle (unless it is replay). When adding a field, another supplier will be returned - this supplier is the one you should use to get the value of the field.
 For that system to work everywhere, without relying on `periodic` methods for each place, you need to add that line to the beginning of the `robotPeriodic()`:
@@ -80,5 +81,6 @@ Using log fields has multiple advantages over using AdvantageKit in the way outl
 - it is easier to create IO class implementations and you can't accidentally forget to update some input in the `updateInputs` method.
 - no separation for two objects `io` and `inputs` for the getters and setters of the IO, everything is inside the `io` object with a clear distinction of fields and output methods.
 - you don't have to worry about the initialization cycle, as the fields will automatically be updated when they are added (read more about the problem [here](https://github.com/Mechanical-Advantage/AdvantageKit/blob/main/docs/COMMON-ISSUES.md#uninitialized-inputs))
+- you don't have to create a "dummy" implementation for a replay that will have a blank `updateInputs` method, as fields will only be updated by their given supplier if not in a replay.
 - easy way to organize the outputs with the same structure as the inputs.
 - overall less boilerplate code and subjectively cleaner, more readable, maintainable code, with fewer potential errors.
