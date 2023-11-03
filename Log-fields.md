@@ -76,7 +76,7 @@ io.turnOn();
 > To define a periodic function to run before updating the fields, just override the `periodicBeforeFields` method of `IOBase`. `IOBase` sets it to the fields table automatically on creation.
 
 # Advantages of log fields
-Using log fields has multiple advantages over using AdvantageKit in the way outlined above.
+Using log fields has multiple advantages over using AdvantageKit in the traditional way outlined above.
 - no need to rely on having `periodic` methods in every place you use it.
 - it is easier to create IO class implementations and you can't accidentally forget to update some input in the `updateInputs` method.
 - no separation for two objects `io` and `inputs` for the getters and setters of the IO, everything is inside the `io` object with a clear distinction of fields and output methods.
