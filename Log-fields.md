@@ -2,7 +2,7 @@
 The log fields are an abstraction over AdvantageKit to provide a way to interact more easily with the log.
 Currently, AdvantageKit is usually used like this:
 - define abstract IO class.
-- Inside it, define inputs class using `@AutoLog` or by manually defining `toLog()` and `fromLog()`.
+- inside it, define inputs class using `@AutoLog` or by manually defining `toLog()` and `fromLog()`.
 - define implementations for the IO class by overriding the `updateInputs(inputs)` method.
 - using the IO and inputs classes and call `io.updateInput(inputs)` and `Logger.processInputs(key, inputs)`.
 - using the values of the inputs object (like `inputs.angle`) and methods of the IO object (like `io.setSpeed(1)`).
@@ -31,7 +31,7 @@ Logger.recordOutput("ExampleTable/number", numberValue); // this is the same as 
 While a separate supplier for each field is sufficient for most cases, in times when you have multiple fields that depend on the same thing, like in a simulation for example (multiple fields may need to use the simulation calculation of each loop cycle), you can also set a function that will run periodically before updating the fields:
 ```java
 fieldsTable.setPeriodicBeforeFields(() -> {
-    //nDo something periodically before the fields.
+    // Do something periodically before the fields.
 });
 ```
 Note that you should set it before adding the fields, so it will run before them in the initialization cycle too.
@@ -42,8 +42,8 @@ For when writing a separate IO class, which is recommended for nearly all use ca
 
 ```java
 public abstract class ExampleIO extends IOBase {
-    private final BooleanSupplier isOn = fields.addDouble("isOn", this::getIsOn);
-    private final Supplier<String> text = fields.addString("text", this::getText);
+    public final BooleanSupplier isOn = fields.addDouble("isOn", this::getIsOn);
+    public final Supplier<String> text = fields.addString("text", this::getText);
 
     public ExampleIO(LogFieldsTable fieldsTable) {
         super(fieldsTable);
@@ -58,9 +58,9 @@ public abstract class ExampleIO extends IOBase {
     public abstract void turnOn();
 }
 ```
-Then, each implementation will simply implement those methods.
-> Notice that the inputs getter methods are set to `protected`, this is to avoid accidentally using them directly to get the value instead of using the value from the field, meaning that the replay won't work. The only problem is that `protected` also allows access to classes in the same package. For that reason, we recommend creating an `io` folder and putting all the IO classes inside of it.
+> Notice that the inputs getter methods are set to `protected`. This is to avoid accidentally using them directly to get the value instead of using the value from the field. The only problem is that `protected` also allows access to classes in the same package. For that reason, we recommend creating an `io` folder and putting all the IO classes inside of it.
 
+Now, to create implementations of that IO, you just need to implement those methods.
 Then, to use it you only need to define a fields table and the implementation of that IO you want to use:
 ```java
 LogFieldsTable fieldsTable = new LogFieldsTable("Example");
@@ -72,4 +72,13 @@ io.isOn.getAsBoolean();
 io.text.get();
 io.turnOn();
 ```
-> To define a periodic function to run before updating the fields, just override `periodicBeforeFields`. `IOBase` sets it to the fields table automatically on creation.
+> To define a periodic function to run before updating the fields, just override the `periodicBeforeFields` method of `IOBase`. `IOBase` sets it to the fields table automatically on creation.
+
+# Advantages of log fields
+Using log fields has multiple advantages over using AdvantageKit in the way outlined above.
+- no need to rely on having `periodic` methods in every place you use it.
+- it is easier to create IO class implementations and you can't accidentally forget to update some input in the `updateInputs` method.
+- no separation for two objects `io` and `inputs` for the getters and setters of the IO, everything is inside the `io` object with a clear distinction of fields and output methods.
+- you don't have to worry about the initialization cycle, as the fields will automatically be updated when they are added (read more about the problem [here](https://github.com/Mechanical-Advantage/AdvantageKit/blob/main/docs/COMMON-ISSUES.md#uninitialized-inputs))
+- easy way to organize the outputs with the same structure as the inputs.
+- overall less boilerplate code and subjectively cleaner, more readable, maintainable code, with fewer potential errors.
