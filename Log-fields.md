@@ -59,7 +59,7 @@ public abstract class ExampleIO extends IOBase {
     public abstract void turnOn();
 }
 ```
-> Notice that the inputs getter methods are set to `protected`. This is to avoid accidentally using them directly to get the value instead of using the value from the field. The only problem is that `protected` also allows access to classes in the same package. For that reason, we recommend creating an `io` folder and putting all the IO classes inside of it.
+> Notice that the inputs getter methods are set to `protected`. This is to avoid accidentally using them directly to get the value instead of using the value from the field. The only problem is that `protected` also allows access to classes in the same package. For that reason, it's recommended to create an `io` folder and put all the IO classes inside of it.
 
 Now, to create implementations of that IO, you just need to implement those methods.
 Then, to use it you only need to define a fields table and the implementation of that IO you want to use:
