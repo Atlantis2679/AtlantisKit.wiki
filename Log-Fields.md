@@ -84,7 +84,7 @@ io.turnOn();
 # Advantages of log fields
 Using log fields has multiple advantages over using AdvantageKit in the traditional way outlined above.
 - no need to rely on having `periodic` methods in every place you use it.
-- it is easier to create IO class implementations and you can't accidentally forget to update some input in the `updateInputs` method.
+- it is easier to create IO class implementations and you can't accidentally forget to update some input like in the `updateInputs` method.
 - no separation for two objects `io` and `inputs` for the getters and setters of the IO, everything is inside the `io` object with a clear distinction of fields and output methods.
 - you don't have to create a "dummy" implementation for a replay that will have a blank `updateInputs` method, as fields will only be updated by their given supplier if not in a replay.
 - easy way to organize the outputs with the same structure as the inputs.
