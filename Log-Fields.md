@@ -37,9 +37,13 @@ fieldsTable.setPeriodicBeforeFields(() -> {
 ```
 Note that you should set it before adding the fields, so it will run before them in the initialization cycle too.
 
+### initialization loop cycle
+To make the fields updated for the initialization loop cycle, you need to call `update()` on the log fields table. Make sure you call it after any initialization that is used for the fields suppliers (eg. initializing a sensor object that is used in a field supplier), but before you use the fields values.
+> You can read about the problem, in [the AdvantageKit documentaion](https://github.com/Mechanical-Advantage/AdvantageKit/blob/main/docs/COMMON-ISSUES.md#uninitialized-inputs). 
+
 # Separate IO class
 
-For when writing a separate IO class, which is recommended for nearly all use cases, an `IOBase` class is provided for extra convenience. This is an example of an IO class in the recommended structure:
+When writing a separate IO class, which is recommended for nearly all use cases, an `IOBase` class is provided for extra convenience. This is an example of an IO class in the recommended structure:
 
 ```java
 public abstract class ExampleIO extends IOBase {
@@ -62,6 +66,8 @@ public abstract class ExampleIO extends IOBase {
 > Notice that the inputs getter methods are set to `protected`. This is to avoid accidentally using them directly to get the value instead of using the value from the field. The only problem is that `protected` also allows access to classes in the same package. For that reason, it's recommended to create an `io` folder and put all the IO classes inside of it.
 
 Now, to create implementations of that IO, you just need to implement those methods.
+> To define a periodic function to run before updating the fields, just override the `periodicBeforeFields` method of `IOBase`. `IOBase` sets it to the fields table automatically on creation.
+
 Then, to use it you only need to define a fields table and the implementation of that IO you want to use:
 ```java
 LogFieldsTable fieldsTable = new LogFieldsTable("Example");
@@ -73,14 +79,13 @@ io.isOn.getAsBoolean();
 io.text.get();
 io.turnOn();
 ```
-> To define a periodic function to run before updating the fields, just override the `periodicBeforeFields` method of `IOBase`. `IOBase` sets it to the fields table automatically on creation.
+> Don't forget to add `fieldsTable.update()` call at the beginning of the constructor if you want to use fields value in the initialization loop cycle.
 
 # Advantages of log fields
 Using log fields has multiple advantages over using AdvantageKit in the traditional way outlined above.
 - no need to rely on having `periodic` methods in every place you use it.
 - it is easier to create IO class implementations and you can't accidentally forget to update some input in the `updateInputs` method.
 - no separation for two objects `io` and `inputs` for the getters and setters of the IO, everything is inside the `io` object with a clear distinction of fields and output methods.
-- you don't have to worry about the initialization cycle, as the fields will automatically be updated when they are added (read more about the problem [here](https://github.com/Mechanical-Advantage/AdvantageKit/blob/main/docs/COMMON-ISSUES.md#uninitialized-inputs))
 - you don't have to create a "dummy" implementation for a replay that will have a blank `updateInputs` method, as fields will only be updated by their given supplier if not in a replay.
 - easy way to organize the outputs with the same structure as the inputs.
 - overall less boilerplate code and subjectively cleaner, more readable, maintainable code, with fewer potential errors.
