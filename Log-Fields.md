@@ -35,7 +35,6 @@ fieldsTable.setPeriodicBeforeFields(() -> {
     // Do something periodically before the fields.
 });
 ```
-Note that you should set it before adding the fields, so it will run before them in the initialization cycle too.
 
 ### initialization loop cycle
 To make the fields updated for the initialization loop cycle, you need to call `update()` on the log fields table. Make sure you call it after any initialization that is used for the fields suppliers (eg. initializing a sensor object that is used in a field supplier), but before you use the fields values.
