@@ -12,7 +12,7 @@ Currently, AdvantageKit is usually used like this:
 With log fields, this is done differently. Instead of creating an inputs object, and then updating all of its values by one `updateInputs(inputs)` method, you create a `LogFieldsTable` object and add fields to it. Each field has its own value supplier which will be used to update it each loop cycle (unless it is replay). When adding a field, another supplier will be returned - this supplier is the one you should use to get the value of the field.
 For that system to work everywhere, without relying on `periodic` methods for each place, you need to add that line to the beginning of the `robotPeriodic()`:
 ```java
-LogFieldsTable.updateAll();
+LogFieldsTable.updateAllTables();
 ```
 Then you will be able to create fields tables and add fields to them like that:
 ```java
