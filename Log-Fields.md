@@ -87,4 +87,4 @@ Using log fields has multiple advantages over using AdvantageKit in the traditio
 - no separation for two objects `io` and `inputs` for the getters and setters of the IO, everything is inside the `io` object with a clear distinction of fields and output methods.
 - you don't have to create a "dummy" implementation for a replay that will have a blank `updateInputs` method, as fields will only be updated by their given supplier if not in a replay.
 - easy way to organize the outputs with the same structure as the inputs.
-- overall less boilerplate code and subjectively cleaner, more readable, maintainable code, with fewer potential errors.
+- overall less boilerplate code and subjectively cleaner, more readable, maintainable code, with fewer potential bugs.
