@@ -21,7 +21,7 @@ DoubleSupplier randomField = fieldsTable.addDouble("randomValue", () -> Math.ran
 // to get the field value use randomField.getAsDouble()
 ```
 ### Recording outputs
-You can keep recording values using Logger.recordOutput() as usual, but with fields table you also have the ability to record outputs with the table prefix:
+You can keep recording values using `Logger.recordOutput()` as usual, but with fields table you also have the ability to record outputs with the table prefix:
 ```java
 LogFieldsTable fieldsTable = new LogFieldsTable("ExampleTable");
 fieldsTable.recordOutput("number", numberValue);
