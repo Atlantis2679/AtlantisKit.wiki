@@ -52,3 +52,16 @@ This is especially useful for nesting, which is explained in the next section.
 
 ### Nesting
 The main feature of the `Tuneable` interface that is not available in the `Sendable` interface, is nesting. By calling the `addChild()` method on the `TuneableBuilder`, you can add another `Tuneable`/`Sendable` that will be added in a sub-table of the network tables.
+For example:
+```java
+@Override
+public void initTuneable(TuneableBuilder builder) {
+    builder.addChild("PID", pidController);
+    builder.addChild("child Tuneable", (Tuneable) (childBuilder) -> {
+        builder.addChild("chooser", chooser);
+        builder.addStringProperty("text", this::getText, this::setText);
+    });
+}
+```
+### Setting sendable type
+When defining `Sendable`, you set the sendable type using the `setSmartDashboardType()` method. When defining `Tuneable`, you can use the `setSendableType` that gets a parameter of type `SendableType`, which is an enum of sendable types, so you will be less prone to spelling mistakes. In addition, this enum contains `SendableType.LIST`, which is essentially just an `"LW Subsystem"`, but most dashboards display it as a simple list. This list display is probably the best for most of the `Tuneable`s you will write.
