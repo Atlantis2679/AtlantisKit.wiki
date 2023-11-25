@@ -1,5 +1,5 @@
 # What are the log fields?
-The log fields are an abstraction over AdvantageKit to provide a way to interact more easily with the log.
+The log fields are an abstraction over AdvantageKit to provide a way to interact more easily with the log.\
 Currently, AdvantageKit is usually used like this:
 - define abstract IO class.
 - inside it, define inputs class using `@AutoLog` or by manually defining the `toLog` and `fromLog` methods.
