@@ -89,7 +89,8 @@ tuneablesTable.addBoolean("bool", booleanHolder::get, booleanHolder::set);
 ```
 
 ## `TuneableCommand`
-The `TuneableCommand` class lets you define commands that are also tuneable (surprising, huh?). Defining `TuneableCommand` is the same as defining regular `Command` and is done by extending it, only that with `TuneableCommand` you will also need to implement the `initTuneable(TuneableBuilder builder)` method.\
+As `Command` is a `Sendable`, you can add it normally to the `TuneablesManager`, and it will be shown as a button in the dashboard, which can be used to run the command. This is fine if a button is all you want, but when you want to add some extra properties, a PID controller, a chooser, or anything else that you would like to tune for that command, you will need to use `TuneableCommand`.
+Defining `TuneableCommand` is the same as defining regular `Command` and is done by extending it, only that with `TuneableCommand` you will also need to implement the `initTuneable(TuneableBuilder builder)` method.\
 If you have an existing command that you want to turn into a `TuneableCommand`, for example when you create a command using composition, you can use `TuneableWrapperCommand`. You can create it normally using `new TuneableWrapperCommand(command, tuneable), or by using `TuneableCommand.wrap(command, tuneable)`. You can also create it using lambda that gets `TuneableTable` and returns the command:
 ```java
 TuneableCommand.wrap((tuneablesTable) -> {
@@ -98,3 +99,9 @@ TuneableCommand.wrap((tuneablesTable) -> {
 });
 ```
 > Notice here that the `DoubleHolder` is created outside the `InstantCommand`. That is because otherwise it won't be added until the InstanceCommand runs, which can happen after the TuneableCommand is already added to the dashboard, so the property will not be shown.
+You now have multiple ways to add that command to the `TuneableManager`:
+```java
+TuneablesManager.add("run button", (Sendable) tuneableCommand);
+TuneablesManager.add("tuning only", (Tuneable) tuneableCommand);
+TuneablesManager.add("both run button and tuning", tuneableCommand.fullTuneable());
+```
