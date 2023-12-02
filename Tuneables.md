@@ -9,7 +9,7 @@ One major thing that you cannot achieve with this solution, is putting `Sendable
 **To solve this - Tuneables were created!**
 
 # Basic Usage
-### Preparations
+## Preparations
 First of all, to make Tuneables work, you need to add `TuneablesManager.update()` right after the `LogFieldsTable.update()` in the `robotPeriodic()` in the `Robot.java` file, like this:
 ```java
 @Override
@@ -21,7 +21,7 @@ public void robotPeriodic() {
 ```
 > If you use the RobotBase `Robot.java` file, this line should already be there.
 
-### Adding `Sendable`s
+## Adding `Sendable`s
 To add `Sendable`s, simply call the `add()` method on `TuneablesManager`:
 ```java
 drivePID = new PIDController(KP, KI, KD);
@@ -34,7 +34,7 @@ TuneablesManager.add("Wait Command", Commands.waitSeconds(5), SmartDashboard::pu
 ShuffleboardTab commandsTab = Shuffleboard.getTab("commands");
 TuneablesManager.add("Wait", Commands.waitSeconds(5), commandsTab::add);
 ```
-### Enabling Tuneables
+## Enabling Tuneables
 If you will try to run the code now, nothing will be added to the dashboard. this is because Tuneables are intended to be more of a "mode" you can enable. To enable the Tuneables and actually add them to the dashboard, simply call `TuneablesManager.enable()`. If you use the RobotBase `Robot.java`, this call should already be in the `testInit()` method.
 > Note that once enabled, you cannot disable this mode, since the Sendables were already added to the dashboard.
 
@@ -51,7 +51,7 @@ Sendable sendable = (builder) -> {
 This is especially useful for nesting, a feature explained in the next section.
 > Note that when using such lambda expression directly as a parameter to a method that can both get `Tuneable` and `Sendable`, you will need to tell Java which one you are referring to by casting, like this: `(Tuneable) (builder) -> {}`.
 
-### Nesting
+## Nesting
 The main feature of the `Tuneable` interface that is not available in the `Sendable` interface, is nesting. By calling the `addChild()` method on the `TuneableBuilder`, you can add another `Tuneable`/`Sendable` that will be added in a sub-table of the network tables.
 For example:
 ```java
@@ -64,12 +64,12 @@ public void initTuneable(TuneableBuilder builder) {
     });
 }
 ```
-### Setting sendable type
+## Setting sendable type
 When defining `Sendable`, you set the sendable type using the `setSmartDashboardType()` method. When defining `Tuneable`, you can use the `setSendableType` that gets a parameter of type `SendableType`, which is an enum of sendable types, so you will be less prone to spelling mistakes. In addition, this enum contains `SendableType.LIST`, which is essentially just an `"LW Subsystem"`, but most dashboards display it as a simple list. This list display is probably the best for most of the `Tuneable`s you will write.
 
 # Additional helper classes
 
-### `TuneablesTable`
+## `TuneablesTable`
 The `TuneablesTable` class essentially lets you build a `Tuneable` by calling `add` methods to add properties or children. For example:
 ```java
 TuneablesTable tuneablesTable = new TuneablesTable(SendableType.LIST);
@@ -88,7 +88,7 @@ BooleanHolder booleanHolder = new BooleanHolder(false);
 tuneablesTable.addBoolean("bool", booleanHolder::get, booleanHolder::set);
 ```
 
-### `TuneableCommand`
+## `TuneableCommand`
 The `TuneableCommand` class lets you define commands that are also tuneable (surprising, huh?). Defining `TuneableCommand` is the same as defining regular `Command` and is done by extending it, only that with `TuneableCommand` you will also need to implement the `initTuneable(TuneableBuilder builder)` method.\
 If you have an existing command that you want to turn into a `TuneableCommand`, for example when you create a command using composition, you can use `TuneableWrapperCommand`. You can create it normally using `new TuneableWrapperCommand(command, tuneable), or by using `TuneableCommand.wrap(command, tuneable)`. You can also create it using lambda that gets `TuneableTable` and returns the command:
 ```java
