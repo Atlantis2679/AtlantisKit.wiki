@@ -46,7 +46,7 @@ When writing a separate IO class, which is recommended for nearly all use cases,
 
 ```java
 public abstract class ExampleIO extends IOBase {
-    public final BooleanSupplier isOn = fields.addDouble("isOn", this::getIsOn);
+    public final BooleanSupplier isOn = fields.addBoolean("isOn", this::getIsOn);
     public final Supplier<String> text = fields.addString("text", this::getText);
 
     public ExampleIO(LogFieldsTable fieldsTable) {
