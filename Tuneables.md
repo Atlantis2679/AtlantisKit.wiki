@@ -107,3 +107,4 @@ TunablesManager.add("run button", (Sendable) tunableCommand);
 TunablesManager.add("tuning only", (Tunable) tunableCommand);
 TunablesManager.add("both run button and tuning", tunableCommand.fullTunable());
 ```
+>If you create your `Tunable` in a factory method, make sure that the return type is `TunableCommand` and not `Command`.
