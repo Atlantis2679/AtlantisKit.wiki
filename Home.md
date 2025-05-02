@@ -23,6 +23,8 @@ For each feature you want, add the corresponding line for it in the `robotPeriod
 Note that you still have to set up AdvantageKit independently, as instructed in the [AdvantageKit documentation](https://docs.advantagekit.org/).
 
 TODO:
-- the RobotBase
+- The RobotBase Robot.java
+   - Test mode for NT4Publisher and Tunables.
 - ValueHolder
 - Recommendations on how to organize subsystems and commands
+- Reference to our robot code
