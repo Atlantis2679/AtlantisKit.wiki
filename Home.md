@@ -3,8 +3,8 @@ AtlantisLib is a set of tools for working with WPILib and specifically Advantage
 This wiki contains documentation of AtlantisLib, as well as recommendations and tips on how to organize and write a robot code with WPILib, AdvantageKit, and AtlantisLib.
 
 AtlantisLib currently has 3 primary parts:
-- **Log Fields:** An abstraction over AdvantageKit that simplifies the definition of inputs and outputs, creating a cleaner and less error-prone API for IO management.
-- **Tunables:** An extension of WPILib's `Sendable` system that enables interactive tuning and command execution from the dashboard, while remaining safe for replay. It also includes useful features like nesting and convenient construction of tunable commands using the command composition API.
+- **[Log Fields](https://github.com/Atlantis2679/RobotBase/wiki/Log-Fields):** An abstraction over AdvantageKit that simplifies the definition of inputs and outputs, creating a cleaner and less error-prone API for IO management.
+- **[Tunables](https://github.com/Atlantis2679/RobotBase/wiki/Tunables):** An extension of WPILib's `Sendable` system that enables interactive tuning and command execution from the dashboard, while remaining safe for replay. It also includes useful features like nesting and convenient construction of tunable commands using the command composition API.
 - **Network Alerts Manager:** A manager for WPILib's network alerts, making it easier to handle them with less code while keeping the system clean and efficient.
 
 > Note that AtlantisLib and this wiki assume familiarity with the basics of how WPILib robot projects are structured and how AdvantageKit handles logging and replay.
