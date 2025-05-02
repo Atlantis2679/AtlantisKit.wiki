@@ -23,6 +23,6 @@ For each feature you want, add the corresponding line for it in the `robotPeriod
 Note that you still have to set up AdvantageKit independently, as instructed in the [AdvantageKit documentation](https://docs.advantagekit.org/).
 
 TODO:
-- the Robot.java file
+- the RobotBase
 - ValueHolder
 - Recommendations on how to organize subsystems and commands
