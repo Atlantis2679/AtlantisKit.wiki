@@ -15,8 +15,6 @@ NetworkAlertsManager.update();
 In order to create a Network Alert, you have two options. You can either let a `NetworkAlertsGroup`
 create a Network Alerts for you, or you can do it yourself by creating a new `NetworkPeriodicAlert`,
 and then add it to `NetworkAlertsManager`. We recommend using the first option.
-> The second option might be useful in scenarios where you want to create a Network Alert and only add
-> it later to the manager, although we don't recommend you do
 
 ### Using NetworkAlertsGroup
 To create a `NetworkAlertsGroup`, use:
@@ -53,4 +51,7 @@ And then add it to the manager as following:
 ```java
 NetworkAlertsManager.addNetworkPeriodicAlert(alert);
 ```
+> This option might be useful in scenarios where you want to create a Network Alert and only add
+it later to the manager, although we don't recommend you do
+
 
