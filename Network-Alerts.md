@@ -66,7 +66,7 @@ NetworkAlertsManager.addNetworkPeriodicAlert(alert);
 
 > This option might be useful in scenarios where you want to create a Network Alert and only add
 it later to the manager, although we don't recommend you do
-## Alerts factory
+### Alerts factory
 We strongly encorage you to create your own (or use our) Alert Factory. An Alert Factory (or whaterver you will like
 to call it), is a static helper class, that contains methods to that considers diffrent error codes from diffrent
 hardware vendors and create Network Alerts from them.
