@@ -37,7 +37,7 @@ There is also a "default group", which you can access by using:
 ```java
 NetworkAlertsGroup.defaultInstance;
 ```
-> Using the default group is our personal prefrence, as it keeps all the Network Alerts together.
+> Using the default group is our personal prefrence, as it keeps all the Network Alerts in the same place.
 ### Creating a NetworkPeriodicAlert
 To create a `NetworkPeriodicAlert`, use:
 ```java
