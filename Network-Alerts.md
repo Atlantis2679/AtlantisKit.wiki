@@ -40,7 +40,7 @@ There is also a "default group", which you can access by using:
 NetworkAlertsGroup.defaultInstance;
 ```
 > Using the default group is our personal prefrence, as it keeps all the Network Alerts together.
-### Creating a NetworkPeriodicAlert yourself
+### Creating a NetworkPeriodicAlert
 To create a `NetworkPeriodicAlert`, use:
 ```java
 new NetworkPeriodicAlert(NetworkAlertsGroup group, Supplier<String> messageSupplier, Supplier<String> activationSupplier, AlertType alertType);
