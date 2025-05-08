@@ -46,7 +46,7 @@ There is also a "default group", which you can access by using:
 NetworkAlertsGroup.defaultInstance;
 ```
 
-> Using the default group is our personal prefrence, as it keeps all the Network Alerts in the same place
+> Using the default group is our personal prefrence, as it keeps all the Network Alerts in the same place on the Dashborad
 
 ### Creating a NetworkPeriodicAlert
 To create a `NetworkPeriodicAlert`, use:
@@ -65,11 +65,12 @@ NetworkAlertsManager.addNetworkPeriodicAlert(alert);
 ```
 
 > This option might be useful in scenarios where you want to create a Network Alert and only add
-it later to the manager, although we don't recommend you do
-### Alerts factory
-We strongly encorage you to create your own (or use our) Alert Factory. An Alert Factory (or whaterver you will like
+it later to the manager, although we don't recommend you do that
+
+# Alerts factory
+We strongly encorage you to create (or use our's) an Alert Factory. An Alert Factory (or whaterver you will like
 to call it), is a static helper class, that contains methods to that considers diffrent error codes from diffrent
-hardware vendors and create Network Alerts from them.
+hardware vendors and "knows" how to create Network Alerts from them.
 
 For example, this is a simple Alert Factory we use:
 ```java
