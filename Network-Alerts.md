@@ -16,7 +16,11 @@ In order to create a Network Alert, you need to add it to a `NetworkAlertGroup`,
 ```java
 group.addAlert(messageSupplier, activationSupplier, alertType);
 ```
-for example:
+For example:
 ```java
-
+swerveAlertsGroup.addAlert(() -> "Gyro Is Disconnected!", () -> !isGyroConnected(), AlertType.kError);
+```
+You can also use group.add{type}Alert() to add an alert in a specific type. For example:
+```java
+swerveAlertsGroup.addErrorAlert(() -> "Gyro Is Disconnected!", () -> !isGyroConnected());
 ```
