@@ -37,9 +37,9 @@ NetworkAlertsGroup.defaultInstance;
 
 > Using the default group is our personal preference, as it keeps all the Network Alerts in the same place on the Dashboard
 
-You can then add a Network Alert to the group, as follows:
+You can then add a Network Alert to the group. When adding a Network Alert to a group, a `BooleanSupplier` representing the activation of the alert is returned:
 ```java
-group.addAlert(Supplier<String> messageSupplier, Supplier<String> activationSupplier, AlertType alertType);
+BooleanSupplier activation = group.addAlert(Supplier<String> messageSupplier, Supplier<String> activationSupplier, AlertType alertType);
 ```
 
 For example:
