@@ -1,16 +1,14 @@
 # What are Network Alerts?
-Network Alerts are an extension of WPILIB Alert. They are used to periodically update automatically the
-activation and message of an alert.
+Network Alerts are an extension of WPILib's `Alert` class. They automatically and periodically update the activation and message of an alert.
 
-When using WPILIb Alert, you must store each alert in its own variables and update its activation and message in
-the periodic function. This increases repetitive code because of the need to update each alert periodically, and requires storing a
-variable for each alert.
+When using WPILib Alert, you must store each alert in its own variable and manually update its activation and message in
+the periodic function. This leads to repetitive code, since you must manually update each alert periodically and store a variable for each one.
 
 Network Alerts offers a simple ‘set-and-forget’ approach, in which the `NetworkAlertsManager` is responsible for updating and storing the alerts.
 This leads to cleaner code and allows you to focus on more important tasks.
 
-A single `NetworkPeriodicAlert` is just a WPLIB alert, along with a message supplier, an activation supplier, and a `NetworkAlertsGroup`, 
-to which it belongs. A `NetworkAlertsGroup` is just a replacement for the optional groupName of a WPILIB Alert.
+A single `NetworkPeriodicAlert` is just a WPILib alert, along with a message supplier, an activation supplier, and a `NetworkAlertsGroup`, 
+to which it belongs. A `NetworkAlertsGroup` is just a replacement for the optional groupName of a WPILib Alert.
 
 # Usage
 
@@ -49,18 +47,15 @@ For example:
 swerveAlertsGroup.addAlert(() -> "Gyro Is Disconnected!", () -> !isGyroConnected(), AlertType.kError);
 ```
 
-You can also use group.add{type}Alert() to add an alert of a specific type. For example:
+You can also use group.add<Type>Alert() to add an alert of a specific type. For example:
 ```java
 swerveAlertsGroup.addErrorAlert(() -> "Gyro Is Disconnected!", () -> !isGyroConnected());
 ```
 
 # Alerts factory
-We strongly encourage you to create (or use our) Alert Factory. An Alert Factory (or whatever you would like
-to call it) is a static helper class that contains methods that consider different error codes from different
-hardware vendors and "knows" how to create Network Alerts from them.
+We strongly encourage you to create (or use our) Alert Factory. An Alert Factory (or whatever you choose to call it) is a static helper class with methods that interpret different hardware vendors' error codes and "knows" how to create Network Alerts from them.
 
-This is useful because of the big differences between the different error codes,
-and if you would like to use this information from the hardware to create Network Alerts, you will have to "translate" it into a Network Alert.
+This is helpful because different hardware vendors use very different error codes, and you might need to translate those codes into meaningful alerts.
 
 For example, this is our simple Alert Factory:
 ```java
@@ -140,3 +135,16 @@ public final class AlertsFactory {
     }
 }
 ```
+
+Example of usage:
+```java
+REVLibError motorConfigError = motor.configure(motorConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
+AlertsFactory.revMotor(NetworkAlertsGroup.defaultInstance, () -> motorConfigError, motor::getWarnings, motor::getFaults, "Funnel: Motor: ");
+```
+
+# Benefits of Using Network Alerts over WPILib Alert
+* Eliminates manual periodic updates for alerts
+* Reduces boilerplate code
+* Keeps alert logic centralized and modular
+* Makes the organization of the alerts cleaner
+
