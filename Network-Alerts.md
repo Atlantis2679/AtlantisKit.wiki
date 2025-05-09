@@ -1,12 +1,21 @@
 # What are Network Alerts?
 Network Alerts are an extension of WPILIB Alert. They are used to periodically update automatically the
-activation and message of an alert. The are useful when you need to handle a large number of alerts
-that need to be updated periodically. All Network Alerts return there activation supplier when added, for your convenience.
+activation and message of an alert.
+
+When using WPILIb Alert, you must store each alert in its own variables and update its activation and message in
+the periodic function. This increases repetitive code because of the need to update each alert periodically, and requires storing a
+variable for each alert.
+
+Network Alerts offers a simple ‘set-and-forget’ approach, in which the `NetworkAlertsManager` is responsible for updating and storing the alerts.
+This leads to cleaner code and allows you to focus on more important tasks.
+
+A single `NetworkPeriodicAlert` is just a WPLIB alert, along with a message supplier, an activation supplier, and a `NetworkAlertsGroup`, 
+to which it belongs. A `NetworkAlertsGroup` is just a replacement for the optional groupName of a WPILIB Alert.
 
 # Usage
 
 ## Preparations
-To update Network Alerts, you add the following to your `robotPeriodic()` in `Robot.java`:
+To update all Network Alerts, add the following to your `robotPeriodic()` in `Robot.java`:
 ```java
 NetworkAlertsManager.update();
 ```
@@ -14,19 +23,23 @@ NetworkAlertsManager.update();
 > This updates all the Network Alerts that were added to `NetworkAlertsManager`
 
 ## Creating a Network Alert
-In order to create a Network Alert, you have two options. You can either let a `NetworkAlertsGroup`
-create a Network Alerts for you, or you can do it yourself by creating a new `NetworkPeriodicAlert`,
-and then add it to `NetworkAlertsManager`. We recommend using the first option.
+To create a Network Alert, you first need to create a `NetworkAlertsGroup`, and then add the alert to it
 
-### Using NetworkAlertsGroup
 To create a `NetworkAlertsGroup`, use:
 ```java
 new NetworkAlertsGroup(String groupName);
 ```
 
-> Tip: you can also create a sub group using: `group.getSubGroup(String subGroupName)`
+> Tip: You can also create a subgroup using: `group.getSubGroup(String subGroupName)`
 
-You can then create a simple Network Alert in the group, as following:
+There is also a "default group", which you can access by using:
+```java
+NetworkAlertsGroup.defaultInstance;
+```
+
+> Using the default group is our personal preference, as it keeps all the Network Alerts in the same place on the Dashboard
+
+You can then add a Network Alert to the group, as follows:
 ```java
 group.addAlert(Supplier<String> messageSupplier, Supplier<String> activationSupplier, AlertType alertType);
 ```
@@ -36,43 +49,20 @@ For example:
 swerveAlertsGroup.addAlert(() -> "Gyro Is Disconnected!", () -> !isGyroConnected(), AlertType.kError);
 ```
 
-You can also use group.add{type}Alert() to add an alert in a specific type. For example:
+You can also use group.add{type}Alert() to add an alert of a specific type. For example:
 ```java
 swerveAlertsGroup.addErrorAlert(() -> "Gyro Is Disconnected!", () -> !isGyroConnected());
 ```
 
-There is also a "default group", which you can access by using:
-```java
-NetworkAlertsGroup.defaultInstance;
-```
-
-> Using the default group is our personal prefrence, as it keeps all the Network Alerts in the same place on the Dashborad
-
-### Creating a NetworkPeriodicAlert
-To create a `NetworkPeriodicAlert`, use:
-```java
-new NetworkPeriodicAlert(NetworkAlertsGroup group, Supplier<String> messageSupplier, Supplier<String> activationSupplier, AlertType alertType);
-```
-
-For example:
-```java
-NetworkPeriodicAlert alert = new NetworkPeriodicAlert(NetworkAlertsGroup.defaultInstance, () -> "Motor overheat!", this::motorOverheat, AlertType.kWarning);
-```
-
-And then add it to the manager as following:
-```java
-NetworkAlertsManager.addNetworkPeriodicAlert(alert);
-```
-
-> This option might be useful in scenarios where you want to create a Network Alert and only add
-it later to the manager, although we don't recommend you do that
-
 # Alerts factory
-We strongly encorage you to create (or use our's) an Alert Factory. An Alert Factory (or whaterver you will like
-to call it), is a static helper class, that contains methods to that considers diffrent error codes from diffrent
+We strongly encourage you to create (or use our) Alert Factory. An Alert Factory (or whatever you would like
+to call it) is a static helper class that contains methods that consider different error codes from different
 hardware vendors and "knows" how to create Network Alerts from them.
 
-For example, this is a simple Alert Factory we use:
+This is useful because of the big differences between the different error codes,
+and if you would like to use this information from the hardware to create Network Alerts, you will have to "translate" it into a Network Alert.
+
+For example, this is our simple Alert Factory:
 ```java
 package frc.robot.utils;
 
