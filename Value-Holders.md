@@ -1,32 +1,46 @@
 # What are Value Holders?
-Value Holders are objects designed to store a value on the Heap, instead of on the Stack.
+Value Holders are objects designed to store a value on the **heap**, instead of on the **stack**.
 
-They serve two different purposes, 
+They serve two main purposes:
 
-provide a getter and a setter to access the stored value. They are useful when you need access to a variable in an inner scope than the one where it was defined, or when you want to pass a getter and setter to a function.
+1. Overcoming Java's final/effectively-final restriction in inner scopes:
+In Java, you can't modify local variables from inside a lambda or anonymous inner class unless they are final or effectively final. This code, for example, will not compile: 
+   ```java
+   int count = 0;
+   Supplier<Integer> intSupplier = () -> {
+       count++; // Error: count must be effectively final
+       return count;
+   };
+   ```
+   Using a `ValueHolder<Integer>` lets you safely store and modify the value from within the lambda.
 
-## Usage
+2. Passing values via functional interfaces:
+`ValueHolder` provides both a getter and a setter, making it useful when you need to pass a value to other functions that require a `Supplier<T>` and a `Consumer<T>`.
+
+# Usage
 You can create a `ValueHolder` as follows:
 ```java
 ValueHolder<T> holder = new ValueHolder<T>(T initalValue);
 ```
 
-You can also create a primitive type `ValueHolder`, for example `IntHolder`:
+For primitive types, specialized versions like IntHolder, DoubleHolder, etc., can be used:
 ```java
 IntHolder holder = new IntHolder(0);
 ```
 
 You can then access the value stored in the holder by using:
 ```java
-holder.get();
+holder.get(); // Getter
+holder.set(0); // Setter
 ```
 
-You can set the holder value using:
+To pass these functions as a supplier and a consumer, use:
 ```java
-holder.set(0);
+holder::get;
+holder::set;
 ```
 
-## Usage example (From `RotationalSensorHelper`)
+# Usage example (From `RotationalSensorHelper`)
 A `TunableBuilder` requires getters and setters for a variable when adding a tunable property, so we create a `ValueHolder`, and pass its getters and setters to the builder:
 ```java
 @Override
@@ -47,4 +61,8 @@ public void initTunable(TunableBuilder builder) {
         resetAngle(angleToResetDegrees.get());
     }).ignoringDisable(true));
 }
+```
+This allows the program to add a variable (`angleToResetDegrees` in this example) to the builder, and then access it in another location, for example:
+```java
+resetAngle(angleToResetDegrees.get());
 ```
