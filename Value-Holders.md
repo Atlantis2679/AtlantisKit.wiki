@@ -12,7 +12,14 @@ In Java, you can't modify local variables from inside a lambda or anonymous inne
        return count;
    };
    ```
-   Using a `ValueHolder<Integer>` lets you modify the value from within the lambda.
+   Using a `ValueHolder<Integer>` (or a `IntHolder`) lets you modify the value from within the lambda. For example, this will work:
+   ```java
+   IntHolder count = new IntHolder(0);
+   Supplier<Integer> intSupplier = () -> {
+       count.set(count.get() + 1);
+       return count.get();
+   };
+   ```
 
 2. Passing values via functional interfaces:
 `ValueHolder` provides both a getter and a setter, making it useful when you need to pass a value to other functions that require a `Supplier<T>` and a `Consumer<T>`.
