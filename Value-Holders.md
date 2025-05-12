@@ -12,7 +12,7 @@ In Java, you can't modify local variables from inside a lambda or anonymous inne
        return count;
    };
    ```
-   Using a `ValueHolder<Integer>` lets you safely store and modify the value from within the lambda.
+   Using a `ValueHolder<Integer>` lets you modify the value from within the lambda.
 
 2. Passing values via functional interfaces:
 `ValueHolder` provides both a getter and a setter, making it useful when you need to pass a value to other functions that require a `Supplier<T>` and a `Consumer<T>`.
@@ -62,7 +62,7 @@ public void initTunable(TunableBuilder builder) {
     }).ignoringDisable(true));
 }
 ```
-This allows the program to add a variable (`angleToResetDegrees` in this example) to the builder, and then access it in another location, for example:
+This setup allows the variable (angleToResetDegrees) to be tuned via Dashboard, and accessed elsewhere in the code, such as:
 ```java
 resetAngle(angleToResetDegrees.get());
 ```
