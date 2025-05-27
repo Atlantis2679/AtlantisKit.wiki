@@ -19,24 +19,32 @@ You then need to update the `RotaionalSensorHelper` periodicly with the newest v
 gyroAngleDegreesCW.update(gyroIO.angle.getAsDouble());
 ```
 
-> Tip: When using a `RotaionalSensorHelper`, save the measurement unit in the variable's name, so you won't forget the units you are measuring in, as `RotaionalSensorHelper` doesn't provide a units support
+> Tip: When using a `RotaionalSensorHelper`, save the measurement unit in the variable's name, so you won't forget the units you are measuring in, as `RotaionalSensorHelper` doesn't provide a unit's support
 
 ### Getting the angle and the velocity
 You can get the angle by using:
 ```java
 rotationalSensor.getAngle()
 ```
-
-There is also a support getting the result as a `Rotation2d`:
-```java
-rotationalSensor.getRotation2d();
-```
-
 > You can also use `getMeasuredAngle()` in order to get the "raw" angle
 
-In order to get the velocity, use:
+In order to get calculated velocity, use:
 ```java
 rotationalSensor.getVelocity();
+```
+
+### Setting an angle wrapping
+Angle warpping is a way to warp each possible angle to a specific range, (for example [-180, 180)).
+This is useful since the values from the sensor are not guaranteed to be within a range (for example, a sensor output can be something with little to none meaning (for example, 562 degrees).
+
+In order to use angle wrapping, you need to enable continous warp:
+```java
+rotationalSensor.enableContinousWrap(double upperBound, double lowerBound);
+```
+
+For example:
+```java
+gyroAngleDegreesCW.enableContinousWrap(0, 360);
 ```
 
 ### Changing the offset
@@ -50,21 +58,9 @@ You can also reset the current angle, which effectivly changes the current offse
 rotationalSensor.resetAngle(double newAngle);
 ```
 
-### Setting an angle wrapping
-Angle warpping is a way to warp each possible angle to a specific range, (for example [-180, 180)).
-In order to use angle wrapping, you need to enable continous warp:
-```java
-rotationalSensor.enableContinousWrap(double upperBound, double lowerBound);
-```
-
-For example:
-```java
-gyroAngleDegreesCW.enableContinousWrap(0, 360);
-```
-
 ## We would like to hear from you
 Do you have an idea for a helper class you would like us to add to the library?
-Missing some functionality?
+Would you like that we will include other helpers?
 
 We welcome you to contact us
 
