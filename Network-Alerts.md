@@ -8,11 +8,14 @@ This leads to cleaner code and allows you to focus on more important tasks than 
 
 Behind the scenes, the `NetworkAlertsManger` is basically a list of alerts `NetworkPeriodicAlert`s, with an update function that update all of them at once.
 
-A single `NetworkPeriodicAlert` is an object that contains a WPILib's `Alert`, along with a message supplier, an activation supplier, and an alert group (a `NetworkAlertsGroup`) to which the alert belongs.
-
-A `NetworkAlertsGroup` represent an alerts group (in WPILib's `Alert`, this is the equivalent of the optional group name parameter when creating an alert). It allows the user to create an alert in a specific group, and then it adds it to the manager itself.
-
 Note: Although you can add a `NetworkPeriodicAlert` directly to the manager, we find the `NetworkAlertsGroup` way of adding the alert to the manager a more user friendly, so we recommend you use that instead.
+
+# Benefits of Using Network Alerts
+* Eliminates manual periodic updates for alerts
+* Reduces boilerplate code
+* Keeps alert logic centralized and modular
+* Makes the organization of the alerts cleaner
+
 
 # Usage
 
@@ -24,8 +27,9 @@ NetworkAlertsManager.update();
 
 > This update all of the `NetworkPeriodicAlert`s that were added to `NetworkAlertsManager`
 
-## Creating a Network Alert
-To create a Network Alert, you first need to create a `NetworkAlertsGroup`, and then add the alert to it
+## Creating a Network Alert using gruops
+To create a Network Alert, you first need to create a `NetworkAlertsGroup`.
+A `NetworkAlertsGroup` represent an alerts group (in WPILib's `Alert`, this is the equivalent of the optional group name parameter when creating an alert). Then, you can add an alert to it, and the group will add the alert to the manager itself.
 
 To create a `NetworkAlertsGroup`, use:
 ```java
@@ -34,19 +38,19 @@ new NetworkAlertsGroup(String groupName);
 
 > Tip: You can also create a subgroup using: `group.getSubGroup(String subGroupName)`
 
-There is also a "default group", which you can access by using:
+There is also a "default group" (called "NetworkAlerts"), which you can access by using:
 ```java
 NetworkAlertsGroup.defaultInstance;
 ```
 
 > Using the default group is our personal preference, as it keeps all the Network Alerts in the same place on the Dashboard.
 
-You can then add a Network Alert to the group. When adding a Network Alert to a group, the activation supplier is returned, for your convenience.
+You can then add a Network Alert to the group. When adding a Network Alert to a group, the activation supplier is returned, for your convenience:
 ```java
 BooleanSupplier activation = group.addAlert(Supplier<String> messageSupplier, Supplier<String> activationSupplier, AlertType alertType);
 ```
 
-For example:
+For example (ignoring the activation supplier):
 ```java
 swerveAlertsGroup.addAlert(() -> "Gyro Is Disconnected!", () -> !isGyroConnected(), AlertType.kError);
 ```
@@ -56,15 +60,7 @@ You can also use group.add<Type>Alert() to add an alert of a specific type. For 
 swerveAlertsGroup.addErrorAlert(() -> "Gyro Is Disconnected!", () -> !isGyroConnected());
 ```
 
-Alternatively, you can also create a Network Alert directly:
-```java
-NetworkPeriodicAlert alert = new NetworkPeriodicAlert(swerveAlertsGroup, () -> "Gyro Is Disconnected!", () -> !isGyroConnected(), AlertType.kError)
-```
-
-And then you can manually add it to the manager:
-```java
-NetworkAlertsManager.addNetworkPeriodicAlert(alert);
-```
+## 
 
 # Alerts factory
 We strongly encourage you to create (or use our) Alert Factory. An Alert Factory (or whatever you like to call it) is a static helper class with methods that interpret different hardware vendors' error codes (or anything else you may want to interpret) and "knows" how to create Network Alerts from them.
@@ -169,10 +165,3 @@ Example of usage:
 REVLibError motorConfigError = motor.configure(motorConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
 AlertsFactory.revMotor(NetworkAlertsGroup.defaultInstance, () -> motorConfigError, motor::getWarnings, motor::getFaults, "Funnel: Motor: ");
 ```
-
-# Benefits of Using Network Alerts
-* Eliminates manual periodic updates for alerts
-* Reduces boilerplate code
-* Keeps alert logic centralized and modular
-* Makes the organization of the alerts cleaner
-
