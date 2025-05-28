@@ -6,16 +6,11 @@ When using WPILib's `Alert`, you must store each alert in its own variable and m
 Network Alerts offers a simple ‘set-and-forget’ approach to alerts, in which the `NetworkAlertsManager` is responsible for updating and storing all of the alerts. You can just add alerts to the manager once, and it will take care of updating them for you.
 This leads to cleaner code and allows you to focus on more important tasks than making sure that all of the alerts are update correctly.
 
-Behind the scenes, the `NetworkAlertsManger` is basically a list of alerts `NetworkPeriodicAlert`s, with an update function that update all of them at once.
-
-Note: Although you can add a `NetworkPeriodicAlert` directly to the manager, we find the `NetworkAlertsGroup` way of adding the alert to the manager a more user friendly, so we recommend you use that instead.
-
 # Benefits of Using Network Alerts
 * Eliminates manual periodic updates for alerts
 * Reduces boilerplate code
 * Keeps alert logic centralized and modular
 * Makes the organization of the alerts cleaner
-
 
 # Usage
 
@@ -25,9 +20,9 @@ To update Network Alerts, add the following to your `robotPeriodic()` in `Robot.
 NetworkAlertsManager.update();
 ```
 
-> This update all of the `NetworkPeriodicAlert`s that were added to `NetworkAlertsManager`
+> This update all the `NetworkPeriodicAlert`s that were added to `NetworkAlertsManager`
 
-## Creating a Network Alert using gruops
+## Creating a Network Alert using groups
 To create a Network Alert, you first need to create a `NetworkAlertsGroup`.
 A `NetworkAlertsGroup` represent an alerts group (in WPILib's `Alert`, this is the equivalent of the optional group name parameter when creating an alert). Then, you can add an alert to it, and the group will add the alert to the manager itself.
 
@@ -50,7 +45,7 @@ You can then add a Network Alert to the group. When adding a Network Alert to a 
 BooleanSupplier activation = group.addAlert(Supplier<String> messageSupplier, Supplier<String> activationSupplier, AlertType alertType);
 ```
 
-For example (ignoring the activation supplier):
+For example:
 ```java
 swerveAlertsGroup.addAlert(() -> "Gyro Is Disconnected!", () -> !isGyroConnected(), AlertType.kError);
 ```
@@ -60,7 +55,22 @@ You can also use group.add<Type>Alert() to add an alert of a specific type. For 
 swerveAlertsGroup.addErrorAlert(() -> "Gyro Is Disconnected!", () -> !isGyroConnected());
 ```
 
-## 
+## Creating a Network Alert manually:
+You can also create a `NetworkPeriodicAlert` manually, using:
+```java
+new NetworkPeriodicAlert(NetworkAlertsGroup group, Supplier<String> messageSupplier, BooleanSupplier isActive, AlertType);
+```
+
+For example:
+```java
+NetworkPeriodicAlert alert = new NetworkPeriodicAlert(group, () -> "Gryo Is Dissconected!", () -> !isGyroConnected, AlertType.kError);
+```
+
+Then, you can add the the alert to the manager:
+
+```java
+NetworkAlertsManager.addNetworkPeriodicAlert(alert);
+```
 
 # Alerts factory
 We strongly encourage you to create (or use our) Alert Factory. An Alert Factory (or whatever you like to call it) is a static helper class with methods that interpret different hardware vendors' error codes (or anything else you may want to interpret) and "knows" how to create Network Alerts from them.
