@@ -55,7 +55,7 @@ You can also use group.add<Type>Alert() to add an alert of a specific type. For 
 swerveAlertsGroup.addErrorAlert(() -> "Gyro Is Disconnected!", () -> !isGyroConnected());
 ```
 
-## Creating a Network Alert manually:
+## Creating a Network Alert manually
 You can also create a `NetworkPeriodicAlert` manually, using:
 ```java
 new NetworkPeriodicAlert(NetworkAlertsGroup group, Supplier<String> messageSupplier, BooleanSupplier isActive, AlertType);
