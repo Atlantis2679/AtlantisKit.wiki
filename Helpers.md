@@ -1,14 +1,15 @@
-# What is the perpose of the helpers?
+# What are the helpers?
 The helper classes are a collection of generic utilities designed to perform specific tasks, such as managing a rotational sensor.
 They mostly do not relate to each other in any way, and currently there is only one such helper class included in the library, although we consider adding more in the future.
 
 ## Rotational Sensor Helper
 ### What it is
-`RotaionalSensorHelper` is a helper class design to help you manage your rotational sensors in a simplified way, and it provides 
+`RotationalSensorHelper` is a helper class design to help you manage your rotational sensors in a simplified way, and it provides 
 more functionality such as velocity calculation, angle wrapping, offsets, and more.
 
-It is useful since different sensors can provide different results based on the hardware vendor and the way they are configured.
-Also, it provides extra functionality such as angle wrapping (see below), and `Tunables` support.
+Although some hardware vendor sensors provide some of this functionality through configurations, we don't want to relay on them, because they may work in different ways and they are not supported always.
+
+The `RotationalSensorHelper` also provides `Tunables` support.
 
 ### Creating a `RotationalSensorHelper`
 You can create a `RotationalSensorHelper`, as following:
@@ -17,12 +18,12 @@ RotationalSensorHelper rotationalSensor = new RotationalSensorHelper(double init
 ```
 > Providing an initial offset is optional, with the offset defaulting to 0
 
-You then need to update the `RotaionalSensorHelper` periodically with the newest value form the sensor, for example:
+You then need to update the `RotationalSensorHelper` periodically with the newest value from the sensor, for example:
 ```java
 gyroAngleDegreesCW.update(gyroIO.angle.getAsDouble());
 ```
 
-> Tip: When using a `RotaionalSensorHelper`, save the measurement unit in the variable's name, so you won't forget the units you are measuring in, as `RotaionalSensorHelper` doesn't provide a unit's support, for example: "GyroAngleDegreesCW" (CW stands for clock-wise)
+> Tip: When using a `RotationalSensorHelper`, save the measurement unit in the variable's name, so you won't forget the units you are measuring in, as `RotationalSensorHelper` doesn't provide a unit's support, for example: "GyroAngleDegreesCW" (CW stands for clock-wise)
 
 ### Getting the angle and the velocity
 You can get the angle by using:
@@ -59,7 +60,7 @@ You can change the offset by calling:
 rotationalSensor.setOffset(double offset);
 ```
 
-You can also reset the current angle, which effectivly changes the current offset to a new value such that the angle will be identical to the new angle:
+You can also reset the current angle, which effectively changes the current offset to a new value such that the angle will be identical to the new angle:
 ```java
 rotationalSensor.resetAngle(double newAngle);
 ```
