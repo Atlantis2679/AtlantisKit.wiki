@@ -44,7 +44,7 @@ holder.set(0); // Setter
 
 # Usage examples
 
-### Usage Inside a command:
+### Usage Inside a command
 Consider the following example of a command that is using `TrapezoidProfile` object 
 ```java
 ValueHolder<TrapezoidProfile.State> referenceState = new ValueHolder<TrapezoidProfile.State>(null);
@@ -63,7 +63,7 @@ Command command = pivot.run(() -> {
 });
 ```
 
-### With a `TunableBuilder`:
+### With a `TunableBuilder`
 A `TunableBuilder` requires getters and setters for a variable when adding a tunable property, so we create a `ValueHolder`, and pass its getters and setters to the builder:
 ```java
 @Override
