@@ -40,7 +40,7 @@ NetworkAlertsGroup.defaultInstance;
 
 > Using the default group is our personal preference, as it keeps all the Network Alerts in the same place on the Dashboard.
 
-You can then add a Network Alert to the group. When adding a Network Alert to a group, the activation supplier is returned, for your convenience:
+You can then add a Network Alert to the group. When adding a Network Alert to a group, the activation supplier is returned, for your convenience.
 ```java
 BooleanSupplier activation = group.addAlert(Supplier<String> messageSupplier, Supplier<String> activationSupplier, AlertType alertType);
 ```
@@ -73,7 +73,7 @@ NetworkAlertsManager.addNetworkPeriodicAlert(alert);
 ```
 
 # Alerts factory
-We strongly encourage you to create (or use our) Alert Factory. An Alert Factory (or whatever you like to call it) is a static helper class with methods that interpret different hardware vendors' error codes (or anything else you may want to interpret) and "knows" how to create Network Alerts from them.
+We strongly encourage you to create (or use our own) Alerts Factory. An Alerts Factory is a static helper class with methods that interpret different hardware vendors' error codes (or anything else you may want to interpret) and "knows" how to create Network Alerts from them.
 
 This is helpful because different hardware vendors use very different error codes, and you might need to translate those codes into meaningful alerts.
 
