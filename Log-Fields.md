@@ -5,7 +5,7 @@ The Log Fields are an abstraction over AdvantageKit that simplifies working with
 
 ## Basic Usage
 ### Preparations
-To enable Log Fields, add the following at the top of robotPeriodic() in Robot.java, before any other code (including CommandScheduler.run()):
+To enable Log Fields, add the following at the top of robotPeriodic() in Robot.java, before any other code (including `CommandScheduler.run()`):
 ```java
 LogFieldsTable.updateAllTables();
 ```
