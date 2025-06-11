@@ -77,7 +77,7 @@ We strongly encourage you to create (or use our own) Alerts Factory. An Alerts F
 
 This is helpful because different hardware vendors use very different error codes, and you might need to translate those codes into meaningful alerts.
 
-For example, this is our (simple) Alert Factory.
+For example, this is our (simple) Alerts Factory.
 ```java
 package frc.robot.utils;
 
@@ -170,7 +170,7 @@ public final class AlertsFactory {
 }
 ```
 
-Example of usage:
+## Example of usage
 ```java
 REVLibError motorConfigError = motor.configure(motorConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
 AlertsFactory.revMotor(NetworkAlertsGroup.defaultInstance, () -> motorConfigError, motor::getWarnings, motor::getFaults, "Funnel: Motor: ");
