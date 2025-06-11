@@ -1,5 +1,5 @@
 # What are Log Fields?
-The Log Fields are an abstraction over AdvantageKit that simplifies working with the log and IO.\
+The Log Fields are an abstraction over AdvantageKit that simplifies working with the log and IO.
 
 >This documentation assumes a basic understanding of AdvantageKit and the concept of IO inputs and replay, and requires the code to have a proper AdvantageKit setup. If you are not familiar with it, please refer to the [AdvantageKit documentation](https://docs.advantagekit.org/).
 
