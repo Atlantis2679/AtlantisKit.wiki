@@ -19,7 +19,7 @@ public void robotPeriodic() {
     // The rest of your periodic, including calling the Scheduler run().
 }
 ```
-> If you use the RobotBase `Robot.java` file, this line should already be there.
+> If you use our `Robot.java` file, this line should already be there.
 
 ### Adding `Sendable`s
 To add `Sendable`s, simply call `TunablesManager.add()`:
@@ -35,8 +35,8 @@ ShuffleboardTab commandsTab = Shuffleboard.getTab("commands");
 TunablesManager.add("Wait", Commands.waitSeconds(5), commandsTab::add);
 ```
 ### Enabling Tunables
-If you try to run the code now, nothing will be added to the dashboard. This is because Tunables are intended to be more of a "mode" you can enable. To enable the Tunables and actually add them to the dashboard, simply call `TunablesManager.enable()`. If you use the RobotBase `Robot.java`, this call should already be in the `testInit()` method.
->Note that once enabled, you cannot disable this mode. This is since the `Sendable`s were already added to the dashboard, and cannot be removed from it.
+If you try to run the code now, nothing will be added to the dashboard. This is because Tunables are intended to be more of a "mode" you can enable. To enable the Tunables and actually add them to the dashboard, simply call `TunablesManager.enable()`. If you use our `Robot.java`, this call should already be in the `testInit()` method.
+> Note that once enabled, you cannot disable this mode. This is since the `Sendable`s were already added to the dashboard, and cannot be removed from it.
 
 # The `Tunable` interface
 `Tunable`, just like `Sendable`, is an interface with one method - `initTunable(TunableBuilder builder)`. The `TunableBuilder` is a class implementing the `SendableBuilder`, meaning it has the same usage but with few extra methods. In fact, when adding `Sendable` to the TunablesManager, it is converted into a `Tunable`. To read about the basic methods of the `SendableBuilder`, you can read [in the WPILib docs](https://docs.wpilib.org/he/stable/docs/software/telemetry/writing-sendable-classes.html).
@@ -67,7 +67,7 @@ public void initTunable(TunableBuilder builder) {
 ```
 ### Setting sendable type
 When defining `Sendable`, you set the sendable type using the `setSmartDashboardType()` method. When defining a `Tunable`, you can also use the `setSendableType` that takes `SendableType`, which is an enum of sendable types, so you will be less prone to spelling mistakes. In addition, this enum contains `SendableType.LIST`, which is essentially just an `"LW Subsystem"`, but most dashboards display it as a simple list. This list display is probably the best for most of the `Tunable`s you will write
->Currently, `SendableType` only contains a few types, we'll add more if requested.
+> Currently, `SendableType` only contains a few types, we'll add more if requested.
  
 # Additional helper classes
 
@@ -107,4 +107,4 @@ TunablesManager.add("run button", (Sendable) tunableCommand);
 TunablesManager.add("tuning only", (Tunable) tunableCommand);
 TunablesManager.add("both run button and tuning", tunableCommand.fullTunable());
 ```
->If you create your `Tunable` in a factory method, make sure that the return type is `TunableCommand` and not `Command`.
+> If you create your `Tunable` in a factory method, make sure that the return type is `TunableCommand` and not `Command`.
