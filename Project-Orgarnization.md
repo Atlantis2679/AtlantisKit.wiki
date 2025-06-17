@@ -33,7 +33,7 @@ src/
 └── ...
 ```
 
-### Each Subsystem Folder Should Contain:
+### Each Subsystem Folder Should Contain
 
 - `Pivot.java` – The main subsystem class  
 - `PivotConstants.java` – Constants specific to this subsystem only  
