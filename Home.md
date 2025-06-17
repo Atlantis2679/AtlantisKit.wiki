@@ -1,4 +1,4 @@
-# Welcome to the RobotBase wiki!
+# Welcome to the AtlantisLib wiki!
 AtlantisLib is a set of tools for working with WPILib and specifically AdvantageKit. It simplifies the management of robot inputs, value tuning from the dashboard, network alerts, and more. AtlantisLib is designed to help teams boost development speed, improve efficiency in working with the robot, and easily incorporate advanced features, all while maintaining clean, organized code without unnecessary complexity.
 This wiki contains documentation of AtlantisLib, as well as recommendations and tips on how to organize and write a robot code with WPILib, AdvantageKit, and AtlantisLib.
 
