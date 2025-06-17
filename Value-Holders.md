@@ -44,7 +44,7 @@ holder.set(0); // Setter
 
 # Usage examples
 
-### Usage Inside a command
+### Usage Inside a Command
 Consider the following example of a command that is using `TrapezoidProfile` object 
 ```java
 ValueHolder<TrapezoidProfile.State> referenceState = new ValueHolder<TrapezoidProfile.State>(null);
