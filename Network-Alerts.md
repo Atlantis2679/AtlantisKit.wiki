@@ -22,7 +22,7 @@ NetworkAlertsManager.update();
 
 > This update all the `NetworkPeriodicAlert`s that were added to `NetworkAlertsManager`
 
-## Creating a Network Alert using groups
+## Creating a Network Alert Using Alert Groups
 To create a Network Alert, you first need to create a `NetworkAlertsGroup`.
 A `NetworkAlertsGroup` represent an alerts group (in WPILib's `Alert`, this is the equivalent of the optional group name parameter when creating an alert). Then, you can add an alert to it, and the group will add the alert to the manager itself.
 
@@ -50,12 +50,12 @@ For example:
 swerveAlertsGroup.addAlert(() -> "Gyro Is Disconnected!", () -> !isGyroConnected(), AlertType.kError);
 ```
 
-You can also use group.add<Type>Alert() to add an alert of a specific type. For example:
+You can also use group.add{Type}Alert() to add an alert of a specific type. For example:
 ```java
 swerveAlertsGroup.addErrorAlert(() -> "Gyro Is Disconnected!", () -> !isGyroConnected());
 ```
 
-## Creating a Network Alert manually
+## Creating a Network Alert Manually
 You can also create a `NetworkPeriodicAlert` manually, using:
 ```java
 new NetworkPeriodicAlert(NetworkAlertsGroup group, Supplier<String> messageSupplier, BooleanSupplier isActive, AlertType);
