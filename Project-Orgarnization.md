@@ -4,8 +4,6 @@ This is a suggested way to organize your project structure when using **Atlantis
 Learn more about [IO separation](https://github.com/Atlantis2679/RobotBase/wiki/Log-Fields#separate-io-class).  
 You can also check out our [2025 season robot code](https://github.com/Atlantis2679/RobotCode2025) for a real-world example.
 
----
-
 ## Root Directory
 
 At the root of your robot project, keep only the most essential files:
@@ -17,9 +15,7 @@ At the root of your robot project, keep only the most essential files:
 
 This keeps the top level clean and focused on the robot’s overall flow.
 
----
-
-## 🔧 Subsystems
+## Subsystems
 
 Under the root, create a folder named `subsystems/`. Each subsystem should live in its own directory inside this folder. For example:
 ```
@@ -43,8 +39,6 @@ src/
 - `PivotConstants.java` – Constants specific to this subsystem only  
 - `PivotCommands.java` – Basic commands for controlling the subsystem  
 - `io/` – IO interface and implementations (explained below)
-
----
 
 ## IO Separation
 
