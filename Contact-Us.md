@@ -3,5 +3,5 @@ We hope you choose to use our library, and find it useful. If you have a questio
 
 For direct questions and requests about the library, please write an email to: atlantislib@gmail.com
 
-For other questions and discussions, feel free to write to our head of programming, yairbligh@gmail.com, or to (mail of roi)
+For other questions and discussions, feel free to write to our head of programming, yairbligh@gmail.com, or to roi3bar@gmail.com (the developer of most of the library)
 
