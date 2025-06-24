@@ -29,4 +29,4 @@ For each feature you want, add the corresponding line for it in the `robotPeriod
 > Since Log Fields is used inside the Tunables, you will have to enable it too for Tunables to work. And again, make sure to update Log Fields **before** Tunables.
 
 ### Contact us
-Have a question, bug, or feature request? Feel free to [contact us](https://github.com/Atlantis2679/AtlantisLib/issues) — we’d like to hear from you!
+Have a question, bug, or feature request? Feel free to [contact us](https://github.com/Atlantis2679/AtlantisLib/wiki/Contact-Us) — we’d like to hear from you!
