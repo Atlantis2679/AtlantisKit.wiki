@@ -6,12 +6,6 @@ When using WPILib's `Alert`, you must store each alert in its own variable and m
 Periodic Alerts offers a simple ‘set-and-forget’ approach to alerts, in which the `PeriodicAlertsManager` is responsible for updating and storing all of the alerts. You can just add alerts to the manager once, and it will take care of updating them for you.
 This leads to cleaner code and allows you to focus on more important tasks than making sure that all of the alerts are update correctly.
 
-# Benefits of Using Periodic Alerts
-* Eliminates manual periodic updates for alerts
-* Reduces boilerplate code
-* Keeps alert logic centralized and modular
-* Makes the organization of the alerts cleaner
-
 # Usage
 
 ## Preparations
