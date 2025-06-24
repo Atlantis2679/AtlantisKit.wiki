@@ -1,12 +1,12 @@
-# What are Network Alerts?
-Network Alerts are an extension of WPILib's `Alert` class. They automatically and periodically update the activation and message of an alert.
+# What are Periodic Alerts?
+Periodic Alerts are an extension of WPILib's `Alert` class. They automatically and periodically update the activation and message of an alert.
 
 When using WPILib's `Alert`, you must store each alert in its own variable and manually update its activation and message periodically. This leads to repetitive code and can easily become a nightmare to keep track of (for example - if you forgot to update the activation of one alert, it will not be updated at all).
 
-Network Alerts offers a simple ‘set-and-forget’ approach to alerts, in which the `NetworkAlertsManager` is responsible for updating and storing all of the alerts. You can just add alerts to the manager once, and it will take care of updating them for you.
+Periodic Alerts offers a simple ‘set-and-forget’ approach to alerts, in which the `PeriodicAlertsManager` is responsible for updating and storing all of the alerts. You can just add alerts to the manager once, and it will take care of updating them for you.
 This leads to cleaner code and allows you to focus on more important tasks than making sure that all of the alerts are update correctly.
 
-# Benefits of Using Network Alerts
+# Benefits of Using Periodic Alerts
 * Eliminates manual periodic updates for alerts
 * Reduces boilerplate code
 * Keeps alert logic centralized and modular
@@ -15,32 +15,32 @@ This leads to cleaner code and allows you to focus on more important tasks than 
 # Usage
 
 ## Preparations
-To update Network Alerts, add the following to your `robotPeriodic()` in `Robot.java`:
+To update Periodic Alerts, add the following to your `robotPeriodic()` in `Robot.java`:
 ```java
-NetworkAlertsManager.update();
+PeriodicAlertsManager.update();
 ```
 
-> This update all the `NetworkPeriodicAlert`s that were added to `NetworkAlertsManager`
+> This update all the `PeriodicAlert`s that were added to `PeriodicAlertsManager`
 
-## Creating a Network Alert Using Alert Groups
-To create a Network Alert, you first need to create a `NetworkAlertsGroup`.
-A `NetworkAlertsGroup` represent an alerts group (in WPILib's `Alert`, this is the equivalent of the optional group name parameter when creating an alert). Then, you can add an alert to it, and the group will add the alert to the manager itself.
+## Creating a Periodic Alert Using Alert Groups
+To create a Periodic Alert, you first need to create a `PeriodicAlertsGroup`.
+A `PeriodicAlertsGroup` represent an alerts group (in WPILib's `Alert`, this is the equivalent of the optional group name parameter when creating an alert). Then, you can add an alert to it, and the group will add the alert to the manager itself.
 
-To create a `NetworkAlertsGroup`, use:
+To create a `PeriodicAlertsGroup`, use:
 ```java
-new NetworkAlertsGroup(String groupName);
+new PeriodicAlertsGroup(String groupName);
 ```
 
 > Tip: You can also create a subgroup using: `group.getSubGroup(String subGroupName)`
 
-There is also a "default group" (called "NetworkAlerts"), which you can access by using:
+There is also a "default group" (called "PeriodicAlerts"), which you can access by using:
 ```java
-NetworkAlertsGroup.defaultInstance;
+PeriodicAlertsGroup.defaultInstance;
 ```
 
-> Using the default group is our personal preference, as it keeps all the Network Alerts in the same place on the Dashboard.
+> Using the default group is our personal preference, as it keeps all the Periodic Alerts in the same place on the Dashboard.
 
-You can then add a Network Alert to the group. When adding a Network Alert to a group, the activation supplier is returned, for your convenience.
+You can then add a Periodic Alert to the group. When adding a Periodic Alert to a group, the activation supplier is returned, for your convenience.
 ```java
 BooleanSupplier activation = group.addAlert(Supplier<String> messageSupplier, Supplier<String> activationSupplier, AlertType alertType);
 ```
@@ -55,25 +55,25 @@ You can also use group.add{Type}Alert() to add an alert of a specific type. For 
 swerveAlertsGroup.addErrorAlert(() -> "Gyro Is Disconnected!", () -> !isGyroConnected());
 ```
 
-## Creating a Network Alert Manually
-You can also create a `NetworkPeriodicAlert` manually, using:
+## Creating a Periodic Alert Manually
+You can also create a `PeriodicAlert` manually, using:
 ```java
-new NetworkPeriodicAlert(NetworkAlertsGroup group, Supplier<String> messageSupplier, BooleanSupplier isActive, AlertType);
+new PeriodicAlert(PeriodicAlertsGroup group, Supplier<String> messageSupplier, BooleanSupplier isActive, AlertType);
 ```
 
 For example:
 ```java
-NetworkPeriodicAlert alert = new NetworkPeriodicAlert(group, () -> "Gryo Is Dissconected!", () -> !isGyroConnected, AlertType.kError);
+PeriodicAlert alert = new PeriodicAlert(group, () -> "Gryo Is Dissconected!", () -> !isGyroConnected, AlertType.kError);
 ```
 
 Then, you can add the the alert to the manager:
 
 ```java
-NetworkAlertsManager.addNetworkPeriodicAlert(alert);
+PeriodicAlertsManager.add(alert);
 ```
 
 # Alerts factory
-We strongly encourage you to create (or use our own) Alerts Factory. An Alerts Factory is a static helper class with methods that interpret different hardware vendors' error codes (or anything else you may want to interpret) and "knows" how to create Network Alerts from them.
+We strongly encourage you to create (or use our own) Alerts Factory. An Alerts Factory is a static helper class with methods that interpret different hardware vendors' error codes (or anything else you may want to interpret) and "knows" how to create Periodic Alerts from them.
 
 This is helpful because different hardware vendors use very different error codes, and you might need to translate those codes into meaningful alerts.
 
@@ -89,14 +89,14 @@ import com.revrobotics.REVLibError;
 import com.revrobotics.spark.SparkBase.Faults;
 import com.revrobotics.spark.SparkBase.Warnings;
 
-import frc.lib.networkalerts.NetworkAlertsGroup;
+import frc.lib.Periodicalerts.PeriodicAlertsGroup;
 
 public final class AlertsFactory {
     /*
        This will add all the different alert that a rev motor can generate, and return an array of their activations
        (The order of the array is the order of the parameters)
     */
-    public static BooleanSupplier[] revMotor(NetworkAlertsGroup group, Supplier<REVLibError> configErrorSupplier,
+    public static BooleanSupplier[] revMotor(PeriodicAlertsGroup group, Supplier<REVLibError> configErrorSupplier,
             Supplier<Warnings> warningSupplier, Supplier<Faults> errorSupplier, String prefix) {
         BooleanSupplier[] alertsActivations = new BooleanSupplier[3];
         alertsActivations[0] = revError(group, configErrorSupplier, prefix);
@@ -106,13 +106,13 @@ public final class AlertsFactory {
     }
 
     /* This will add a `REVLibError` alert and return the alert's activation */
-    public static BooleanSupplier revError(NetworkAlertsGroup group, Supplier<REVLibError> errorSupplier, String prefix) {
+    public static BooleanSupplier revError(PeriodicAlertsGroup group, Supplier<REVLibError> errorSupplier, String prefix) {
         return group.addErrorAlert(() -> prefix + ": " + errorSupplier.get().name(), () -> errorSupplier.get().value != 0);
     }
 
 
     /* This will add a spark max (rev) warning alert and return the alert's activation */
-    public static BooleanSupplier sparkMaxWarning(NetworkAlertsGroup group, Supplier<Warnings> warningSupplier, String prefix) {
+    public static BooleanSupplier sparkMaxWarning(PeriodicAlertsGroup group, Supplier<Warnings> warningSupplier, String prefix) {
         Supplier<String> messageSupplier = () -> {
           String message = prefix + ": ";
           Warnings warning = warningSupplier.get();
@@ -130,7 +130,7 @@ public final class AlertsFactory {
     }
 
     /* This will add a spark max (rev) error alert and return the alert's activation */
-    public static BooleanSupplier sparkMaxError(NetworkAlertsGroup group, Supplier<Faults> errorSupplier, String prefix) {
+    public static BooleanSupplier sparkMaxError(PeriodicAlertsGroup group, Supplier<Faults> errorSupplier, String prefix) {
         Supplier<String> messageSupplier = () -> {
           String message = prefix + ": ";
           Faults error = errorSupplier.get();
@@ -148,12 +148,12 @@ public final class AlertsFactory {
     }
 
     /* This will add a warning phenix alert and return alert's activation */
-    public static BooleanSupplier phoenixWarning(NetworkAlertsGroup group, Supplier<StatusCode> statusSupplier, String prefix) {
+    public static BooleanSupplier phoenixWarning(PeriodicAlertsGroup group, Supplier<StatusCode> statusSupplier, String prefix) {
         return group.addWarningAlert(() -> prefix + ": " + statusSupplier.get().getName(), () -> statusSupplier.get().isWarning());
     }
 
     /* This will add an error phenix alert and return alert's activation */
-    public static BooleanSupplier phoenixError(NetworkAlertsGroup group, Supplier<StatusCode> statusSupplier, String prefix) {
+    public static BooleanSupplier phoenixError(PeriodicAlertsGroup group, Supplier<StatusCode> statusSupplier, String prefix) {
         return group.addErrorAlert(() -> prefix + ": " + statusSupplier.get().getName(), () -> statusSupplier.get().isError());
     }
 
@@ -161,7 +161,7 @@ public final class AlertsFactory {
        This will add all the different alert that a phoenix motor can generate, and return an array of their activations
        (The order of the array is the order of the parameters)
     */
-    public static BooleanSupplier[] phoenixMotor(NetworkAlertsGroup group, Supplier<StatusCode> statusSupplier, String prefix) {
+    public static BooleanSupplier[] phoenixMotor(PeriodicAlertsGroup group, Supplier<StatusCode> statusSupplier, String prefix) {
         BooleanSupplier[] alertsActivations = new BooleanSupplier[2];
         alertsActivations[0] = phoenixWarning(group, statusSupplier, prefix);
         alertsActivations[1] = phoenixError(group, statusSupplier, prefix);
@@ -173,5 +173,5 @@ public final class AlertsFactory {
 ## Example of usage
 ```java
 REVLibError motorConfigError = motor.configure(motorConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
-AlertsFactory.revMotor(NetworkAlertsGroup.defaultInstance, () -> motorConfigError, motor::getWarnings, motor::getFaults, "Funnel: Motor: ");
+AlertsFactory.revMotor(PeriodicAlertsGroup.defaultInstance, () -> motorConfigError, motor::getWarnings, motor::getFaults, "Funnel: Motor: ");
 ```
