@@ -19,7 +19,7 @@ import org.littletonrobotics.junction.wpilog.WPILOGReader;
 import org.littletonrobotics.junction.wpilog.WPILOGWriter;
 
 import atlantis2679.lib.logfields.LogFieldsTable;
-import atlantis2679.lib.networkalerts.NetworkAlertsManager;
+import atlantis2679.lib.periodicalerts.PeriodicAlertsManager;
 import atlantis2679.lib.tunables.TunablesManager;
 import edu.wpi.first.wpilibj.Filesystem;
 import edu.wpi.first.wpilibj2.command.Command;
@@ -106,7 +106,7 @@ public class Robot extends LoggedRobot {
     public void robotPeriodic() {
         LogFieldsTable.updateAllTables();
         TunablesManager.update();
-        NetworkAlertsManager.update();
+        PeriodicAlertsManager.update();
         CommandScheduler.getInstance().run();
         Logger.recordOutput("Tuning Mode", TunablesManager.isEnabled());
     }
