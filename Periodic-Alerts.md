@@ -25,7 +25,7 @@ To create a `PeriodicAlertsGroup`, use:
 new PeriodicAlertsGroup(String groupName);
 ```
 
-> Tip: You can also create a subgroup using: `group.getSubGroup(String subGroupName)`
+> Tip: You can also create a sub-group using: `group.getSubGroup(String subGroupName)`
 
 There is also a "default group" (called "PeriodicAlerts"), which you can access by using:
 ```java
