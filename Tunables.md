@@ -34,8 +34,11 @@ ShuffleboardTab commandsTab = Shuffleboard.getTab("commands");
 TunablesManager.add("Wait", Commands.waitSeconds(5), commandsTab::add);
 ```
 ### Enabling Tunables
-If you try to run the code now, nothing will be added to the dashboard. This is because Tunables are intended to be more of a "mode" you can enable. To enable the Tunables and actually add them to the dashboard, simply call `TunablesManager.enable()`.
-We recommend putting it in the `testInit()` method, so it is both easy to enable but also can't be enabled on the competition field by mistake.
+If you try to run the code now, nothing will be added to the dashboard. This is because Tunables are intended to be more of a "mode" you can enable. To enable the Tunables and actually add them to the dashboard, simply add this call:
+```java
+TunablesManager.enable();
+```
+We recommend putting it in the `testInit()` method, so it is both easy to enable and also can't be enabled on the competition field by mistake.
 > Note that once enabled, you cannot disable this mode. This is since the `Sendable`s were already added to the dashboard, and cannot be removed from it.
 
 # The `Tunable` interface
