@@ -43,6 +43,7 @@ rotationalSensor.getVelocity();
 Angle wrapping normalizes an angle to stay within a fixed range, for example, -180° to 180°.
 This is useful when sensor values grow beyond a single rotation, but you want to treat them as within one cycle for logic or control.
 For example, wrapping 380° to the range of [0°, 360°] will give 20°, and -20° will result in 340°.
+This can also be useful when working with sensors that already have a specific range, such as absolute encoders, where you might want to move the range. For example, if you have an arm with an absolute encoder of range [0°, 360°], but you don't want that moving the arm below 0° will jump back to 360°, and you know the arm will never go below -140° you can set a new range such as [-150°, 230°], allowing the arm to move freely without worrying about the value suddenly jumping.
 
 To enable angle wrapping, enable continuous wrap by providing the lower and upper bounds:
 ```java
