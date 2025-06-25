@@ -19,7 +19,6 @@ public void robotPeriodic() {
     // The rest of your periodic, including calling the Scheduler run().
 }
 ```
-> If you use our [Robot.java](https://github.com/Atlantis2679/AtlantisLib/wiki/Robot.java) file, this line should already be there.
 
 ### Adding `Sendable`s
 To add `Sendable`s, simply call `TunablesManager.add()`:
@@ -35,7 +34,8 @@ ShuffleboardTab commandsTab = Shuffleboard.getTab("commands");
 TunablesManager.add("Wait", Commands.waitSeconds(5), commandsTab::add);
 ```
 ### Enabling Tunables
-If you try to run the code now, nothing will be added to the dashboard. This is because Tunables are intended to be more of a "mode" you can enable. To enable the Tunables and actually add them to the dashboard, simply call `TunablesManager.enable()`. If you use our [Robot.java](https://github.com/Atlantis2679/AtlantisLib/wiki/Robot.java), this call should already be in the `testInit()` method.
+If you try to run the code now, nothing will be added to the dashboard. This is because Tunables are intended to be more of a "mode" you can enable. To enable the Tunables and actually add them to the dashboard, simply call `TunablesManager.enable()`.
+We recommend putting it in the `testInit()` method, so it is both easy to enable but also can't be enabled on the competition field by mistake.
 > Note that once enabled, you cannot disable this mode. This is since the `Sendable`s were already added to the dashboard, and cannot be removed from it.
 
 # The `Tunable` interface
