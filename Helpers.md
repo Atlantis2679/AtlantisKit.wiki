@@ -3,7 +3,7 @@ The helper classes are a collection of generic utilities designed to perform spe
 They do not relate to each other. Currently, there is only one such helper class included in the library, although we consider adding more in the future.
 
 # Rotational Sensor Helper
-## What it is
+## What is it?
 `RotationalSensorHelper` is a helper class designed to help you manage rotational sensors such as encoders and gyros in a simplified way, and provides 
 functionality such as velocity calculation, angle wrapping, offsets, and more.
 
@@ -13,7 +13,7 @@ Although some hardware vendor sensors provide some of this functionality through
 2. Some vendors lack functionality in their configurations.
 3. Having configurations outside the IO layer allows more control in replay.
 
-The `RotationalSensorHelper` also provides `Tunables` support.
+> The `RotationalSensorHelper` also provides `Tunable` support
 
 ## Creating a `RotationalSensorHelper`
 You can create a `RotationalSensorHelper` as follows:
