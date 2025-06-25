@@ -28,5 +28,9 @@ PeriodicAlertsManager.update();
 For each feature you want, add the corresponding line for it in the `robotPeriodic()` inside the `Robot.java` file, **IN THIS ORDER AND BEFORE ANYTHING ELSE**.
 > Since Log Fields is used inside the Tunables, you will have to enable it too for Tunables to work. And again, make sure to update Log Fields **before** Tunables.
 
-### Contact us
-Have a question, bug, or feature request? Feel free to [contact us](https://github.com/Atlantis2679/AtlantisLib/wiki/Contact-Us) — we’d like to hear from you!
+## Contact Us
+We hope you choose to use our library, and find it useful. If you have a question, found some bugs you want to report to us, or have some feature or change you want us add, feel free to contact us, using the following info:
+
+For direct questions and requests about the library, please write an email to: atlantislib@gmail.com
+
+For other questions and discussions, feel free to write to our head of programming, yairbligh@gmail.com, or to roi3bar@gmail.com (The alumnus who created most of the library)
