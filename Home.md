@@ -10,14 +10,14 @@ AtlantisLib currently has 4 primary parts:
 
 > Note that AtlantisLib and this wiki assume familiarity with the basics of how WPILib robot projects are structured and how AdvantageKit handles logging and replay.
 
-### Setup
+## Setup
 To include AtlantisLib in your robot code, add the following to your vendordeps:
 
 ```https://atlantis2679.github.io/AtlantisLib/AtlantisLib.json```
 
 Alternatively, download the .json manually and place it in your project's `vendordeps/` folder.
 
-Note that you still have to set up AdvantageKit independently, as instructed in the [AdvantageKit documentation](https://docs.advantagekit.org/).
+****Note that you still have to set up AdvantageKit independently, as instructed in the [AdvantageKit documentation](https://docs.advantagekit.org/).****
 
 AtlantisLib is designed to be as minimal as possible in your code, requiring just one line to update each feature:
 ```java
