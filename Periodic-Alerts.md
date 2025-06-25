@@ -17,54 +17,20 @@ PeriodicAlertsManager.update();
 > This update all the `PeriodicAlert`s that were added to `PeriodicAlertsManager`
 
 ## Creating a Periodic Alert Using Alert Groups
-To create a Periodic Alert, you first need to create a `PeriodicAlertsGroup`.
-A `PeriodicAlertsGroup` represent an alerts group (in WPILib's `Alert`, this is the equivalent of the optional group name parameter when creating an alert). Then, you can add an alert to it, and the group will add the alert to the manager itself.
-
-To create a `PeriodicAlertsGroup`, use:
+Alerts are always added to a specific group. In WPILib's `Alert` class, you pass it as an optional string in the constructor. With Periodic Alerts, however, you need to create an instance of the group, or just use the default one (called "PeriodicAlerts"):
 ```java
 new PeriodicAlertsGroup(String groupName);
-```
-
-> Tip: You can also create a sub-group using: `group.getSubGroup(String subGroupName)`
-
-There is also a "default group" (called "PeriodicAlerts"), which you can access by using:
-```java
 PeriodicAlertsGroup.defaultInstance;
 ```
+> Tip: You can also create a sub-group using: `group.getSubGroup(String subGroupName)`
 
-> Using the default group is our personal preference, as it keeps all the Periodic Alerts in the same place on the Dashboard.
-
-You can then add a Periodic Alert to the group. When adding a Periodic Alert to a group, the activation supplier is returned, for your convenience.
-```java
-BooleanSupplier activation = group.addAlert(Supplier<String> messageSupplier, Supplier<String> activationSupplier, AlertType alertType);
-```
-
-For example:
-```java
-swerveAlertsGroup.addAlert(() -> "Gyro Is Disconnected!", () -> !isGyroConnected(), AlertType.kError);
-```
-
-You can also use group.add{Type}Alert() to add an alert of a specific type. For example:
+Then, just call one of the methods for the alert type you want: `addErrorAlert`, `addWarningAlert`, or `addInfoAlert`. For example:
 ```java
 swerveAlertsGroup.addErrorAlert(() -> "Gyro Is Disconnected!", () -> !isGyroConnected());
 ```
+These methods will also return a `BooleanSupplier` of whether the alert is active.
 
-## Creating a Periodic Alert Manually
-You can also create a `PeriodicAlert` manually, using:
-```java
-new PeriodicAlert(PeriodicAlertsGroup group, Supplier<String> messageSupplier, BooleanSupplier isActive, AlertType);
-```
-
-For example:
-```java
-PeriodicAlert alert = new PeriodicAlert(group, () -> "Gryo Is Dissconected!", () -> !isGyroConnected, AlertType.kError);
-```
-
-Then, you can add the the alert to the manager:
-
-```java
-PeriodicAlertsManager.add(alert);
-```
+> You can also use the generic `addAlert` method and pass it the `AlertType` as a parameter.
 
 # Alerts factory
 We strongly encourage you to create (or use our own) Alerts Factory. An Alerts Factory is a static helper class with methods that interpret different hardware vendors' error codes (or anything else you may want to interpret) and "knows" how to create Periodic Alerts from them.
