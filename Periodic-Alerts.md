@@ -49,7 +49,7 @@ import com.revrobotics.REVLibError;
 import com.revrobotics.spark.SparkBase.Faults;
 import com.revrobotics.spark.SparkBase.Warnings;
 
-import frc.lib.Periodicalerts.PeriodicAlertsGroup;
+import atlantis2679.lib.periodicalerts.PeriodicAlertsGroup;
 
 public final class AlertsFactory {
     /*
