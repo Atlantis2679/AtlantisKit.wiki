@@ -93,7 +93,8 @@ tunablesTable.addBoolean("bool", booleanHolder::get, booleanHolder::set);
 
 ## `TunableCommand`
 As `Command` is a `Sendable`, you can add it normally to the `TunablesManager`, and it will be shown as a button in the dashboard, which can be used to run the command. This works well if you only need a button in the dashboard to run the command. However, if you want to attach additional properties (such as a PID controller, a chooser, or other tunable elements), you should use `TunableCommand`.
-Defining a `TunableCommand` is the same as defining regular `Command` and is done by extending it, only that with `TunableCommand`, you will also need to implement the `initTunable(TunableBuilder builder)` method.\
+
+Defining a `TunableCommand` is the same as defining a regular `Command` and is done by extending it, only that with `TunableCommand`, you will also need to implement the `initTunable(TunableBuilder builder)` method.\
 If you have an existing command that you want to turn into a `TunableCommand`, for example, one created using composition, you can use `TunableWrapperCommand`. You can create it normally using `new TunableWrapperCommand(command, tunable)`, or by using `TunableCommand.wrap(command, tunable)`. You can also create it using a lambda that gets `TunableTable` and returns the command:
 ```java
 TunableCommand.wrap((tunablesTable) -> {
