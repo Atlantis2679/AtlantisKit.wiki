@@ -33,3 +33,6 @@ You can look at our [2025 season robot code](https://github.com/Atlantis2679/Rob
 
 ## Contact Us
 We hope you choose to use our library and find it useful. If you have a question, found some bugs you want to report, or have some feature or change you want us to add, feel free to [open an issue](https://github.com/Atlantis2679/AtlantisKit/issues) or write us an email at atlantis2679@gmail.com
+
+## Legacy
+If you are interested in the early development of AtlantisKit, visit [RobotBase](https://github.com/Atlantis2679/RobotBase) - this is our team template robot code, and until the publication of AtlantisKit, that was where we developed and created new versions of it (hence why AtlantisKit's first version is 4.0.0)
