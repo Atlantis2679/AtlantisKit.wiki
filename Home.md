@@ -32,6 +32,4 @@ For each feature you want, add the corresponding line for it in the `robotPeriod
 You can look at our [2025 season robot code](https://github.com/Atlantis2679/RobotCode2025) or [any other robot code project on our GitHub](https://github.com/orgs/Atlantis2679/repositories) - they all use this library.
 
 ## Contact Us
-We hope you choose to use our library, and find it useful. If you have a question, found some bugs you want to report to us, or have some feature or change you want us add, feel free to contact us, using the following info:
-
-For direct questions and requests about the library, please write an email to: atlantis2679@gmail.com
+We hope you choose to use our library and find it useful. If you have a question, found some bugs you want to report, or have some feature or change you want us to add, feel free to [open an issue](https://github.com/Atlantis2679/AtlantisKit/issues) or write us an email at atlantis2679@gmail.com
