@@ -65,4 +65,4 @@ rotationalSensor.resetAngle(double newAngle);
 Do you have an idea for a helper class you would like us to add to the library?
 Would you like us to include other helpers?
 
-We welcome you to [contact us](https://github.com/Atlantis2679/AtlantisLib/wiki#contact-us)
+We welcome you to [contact us](https://github.com/Atlantis2679/AtlantisKit/wiki#contact-us)
