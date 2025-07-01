@@ -119,3 +119,4 @@ As not all WPILib classes implement the `Sendable` interface, we implemented Tun
 - `TunableArmFeedforward`
 
 Their usage is the same as with the original classes, with the only difference being they implement the `Tunable` interface, and also provide setter methods for the tunables values (eg, `setKS`, `setKV`, and `setKA` for the `TunableSimpleMotorFeedforward`)
+> If you would like to see any other class implementation, feel free [to reach out](https://github.com/Atlantis2679/AtlantisKit/wiki#contact-us).
