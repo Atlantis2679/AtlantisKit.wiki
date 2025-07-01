@@ -103,10 +103,18 @@ TunableCommand.wrap((tunablesTable) -> {
 });
 ```
 > Notice here that the `DoubleHolder` is created outside the `InstantCommand`. That is because otherwise it won't be added until the InstantCommand runs, which can happen after the TunableCommand is already added to the dashboard, so the property will not be shown.
+
 You now have multiple ways to add that command to the `TunableManager`:
 ```java
 TunablesManager.add("run button", (Sendable) tunableCommand);
 TunablesManager.add("tuning only", (Tunable) tunableCommand);
 TunablesManager.add("both run button and tuning", tunableCommand.fullTunable());
 ```
-> If you create your `Tunable` in a factory method, make sure that the return type is `TunableCommand` and not `Command`.
+> If you create your `Tunable` using a factory method, ensure the return type is `TunableCommand` and not `Command`.
+
+## Other Tunables Implementations
+As not all WPILib classes implement the `Sendable` interface, we implemented Tunable versions of the classes we thought could benefit from it, which currently include:
+- `TunableTrapezoidProfile`
+- `TunableSimpleMotorFeedforward`
+- `TunableArmFeedforward`
+Their usage is the same as with the original classes, with the only difference being they implement the `Tunable` interface, and also provide setter methods for the tunables values (eg, `setKS`, `setKV`, and `setKA` for the `TunableSimpleMotorFeedforward`)
